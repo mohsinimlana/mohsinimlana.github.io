@@ -11,7 +11,7 @@
       "summary": "A complete autonomous ground vehicle built end to end with free, open-source tools: a 11.65 kg rocker-bogie 6061-T6 aluminum rover generated from a single parameter file into STEP AP214, STL, GLB, and ROS2 URDF/Xacro; a 72-beam 360-degree LiDAR coarse-to-fine Occupancy Grid SLAM and A* + Pure-Pursuit navigation stack; pixel-level RGB dial gauge reading and LWIR thermal hotspot clustering; and a ReAct tool-calling AI mission supervisor gated by an independent deterministic safety envelope.",
       "disciplines": ["cad", "python", "ros2", "vision", "agentic"],
       "stack": ["Parametric CAD / STEP", "URDF / Xacro", "Python 3.12", "ROS2 Jazzy / Nav2", "LiDAR SLAM", "Computer Vision", "Agentic AI"],
-      "repoUrl": "https://github.com/mohsinkhan/autonomous-inspection-rover",
+      "repoUrl": "https://github.com/mohsinimlana/autonomous-inspection-rover",
       "metrics": [
         { "value": "0.069 m", "label": "SLAM Pose RMSE" },
         { "value": "6 / 6", "label": "Stations · 0 Collisions" },
@@ -69,7 +69,7 @@
       "summary": "A compact two-axis pan-tilt mechanism engineered to actively point a 420 g LiDAR and RGB-D camera payload. Combines bolted slew-bearing base geometry, stiffened U-yoke uprights, and a Python inverse-kinematics + PID control pipeline validated across continuous 3D target trajectories.",
       "disciplines": ["cad", "python"],
       "stack": ["Parametric CAD", "STL / STEP", "Python", "Inverse Kinematics", "PID Control"],
-      "repoUrl": "https://github.com/mohsinkhan/pan-tilt-lidar-gimbal",
+      "repoUrl": "https://github.com/mohsinimlana/pan-tilt-lidar-gimbal",
       "metrics": [
         { "value": "2-DOF", "label": "Yaw / Pitch Turret" },
         { "value": "0.14°", "label": "RMS Tracking Error" },
@@ -117,7 +117,7 @@
       "summary": "An onboard perception-to-action pipeline designed for constrained edge compute. Pairs quantized object detection and horizontal depth profiling with a structured semantic scene graph that enables an AI navigation agent to reason over obstacles, aisle widths, and lateral clearance margins in real time.",
       "disciplines": ["python", "vision", "agentic"],
       "stack": ["Python", "OpenCV", "ONNX Runtime", "INT8 Quantization", "Depth Estimation", "Agentic AI"],
-      "repoUrl": "https://github.com/mohsinkhan/edge-vision-perception-pipeline",
+      "repoUrl": "https://github.com/mohsinimlana/edge-vision-perception-pipeline",
       "metrics": [
         { "value": "14.2 ms", "label": "End-to-End Latency" },
         { "value": "70 FPS", "label": "INT8 Edge Throughput" },
@@ -165,7 +165,7 @@
       "summary": "An integrated intralogistics autonomy showcase combining a parametric low-profile pallet AMR design (dual diagonal 270° safety LiDARs + motorized scissor-lift deck) with a ROS2 multi-agent path finding (MAPF-CBS) fleet coordinator that eliminates aisle deadlocks and maintains deterministic inter-robot separation.",
       "disciplines": ["cad", "python", "ros2", "agentic"],
       "stack": ["Parametric CAD", "GLB / URDF", "Python", "ROS2 Nav2", "MAPF-CBS", "Fleet Dispatch"],
-      "repoUrl": "https://github.com/mohsinkhan/multi-robot-warehouse-nav2",
+      "repoUrl": "https://github.com/mohsinimlana/multi-robot-warehouse-nav2",
       "metrics": [
         { "value": "4 AMRs", "label": "Simultaneous Fleet" },
         { "value": "0", "label": "Aisle Deadlocks" },
