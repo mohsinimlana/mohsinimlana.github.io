@@ -7,51 +7,56 @@
       "featured": true,
       "categoryLabel": "Flagship End-to-End System",
       "title": "Autonomous Industrial Inspection Rover",
-      "subtitle": "Full-stack 4WD mobile robot uniting parametric CAD, ROS2 Nav2 SLAM, stereo perception, and an agentic mission supervisor.",
-      "summary": "A complete autonomous ground vehicle designed from the ground up: a rocker-bogie aluminum chassis with integrated 360-degree LiDAR and stereo RGB-D payload, a Dockerized ROS2 Nav2 navigation and SLAM stack, real-time anomaly detection, and a tool-calling AI mission agent that plans inspection loops and logs structured fault reports.",
+      "subtitle": "Full-stack 4WD mobile robot uniting single-source parametric CAD (STEP/STL/GLB/URDF), Bayesian LiDAR SLAM, pixel-level CV inspection, and a safety-gated agentic supervisor.",
+      "summary": "A complete autonomous ground vehicle built end to end with free, open-source tools: a 11.65 kg rocker-bogie 6061-T6 aluminum rover generated from a single parameter file into STEP AP214, STL, GLB, and ROS2 URDF/Xacro; a 72-beam 360-degree LiDAR coarse-to-fine Occupancy Grid SLAM and A* + Pure-Pursuit navigation stack; pixel-level RGB dial gauge reading and LWIR thermal hotspot clustering; and a ReAct tool-calling AI mission supervisor gated by an independent deterministic safety envelope.",
       "disciplines": ["cad", "python", "ros2", "vision", "agentic"],
-      "stack": ["CadQuery / STEP", "URDF", "Python", "ROS2", "Nav2 + SLAM", "OpenCV", "Agentic AI"],
+      "stack": ["Parametric CAD / STEP", "URDF / Xacro", "Python 3.12", "ROS2 Jazzy / Nav2", "LiDAR SLAM", "Computer Vision", "Agentic AI"],
       "repoUrl": "https://github.com/mohsinkhan/autonomous-inspection-rover",
       "metrics": [
-        { "value": "5-Layer", "label": "CAD → Agent Stack" },
-        { "value": "20 Hz", "label": "2D/3D SLAM Loop" },
-        { "value": "4WD", "label": "Rocker Suspension" },
-        { "value": "0.011 m", "label": "ICP Pose RMSE" }
+        { "value": "0.069 m", "label": "SLAM Pose RMSE" },
+        { "value": "6 / 6", "label": "Stations · 0 Collisions" },
+        { "value": "0.02 bar", "label": "CV Gauge Accuracy" },
+        { "value": "11.65 kg", "label": "CAD + URDF Synced" }
       ],
       "cadModel": {
         "file": "assets/models/autonomous-inspection-rover.glb",
         "format": "GLB",
         "label": "Inspection Rover Parametric Assembly",
-        "caption": "Multi-material assembly with CNC aluminum deck, rocker-bogie suspension, 360° LiDAR mast, front stereo RGB-D bar, and rear finned edge-compute enclosure."
+        "caption": "Generated from cad/rover_params.json alongside SolidWorks-compatible AP214 STEP, binary STL, BOM/inertia tensors (11.65 kg), and synchronized ROS2 URDF/Xacro."
       },
       "demos": [
         {
           "file": "assets/demos/autonomous-inspection-rover.gif",
-          "title": "ROS2 Nav2 SLAM + Agentic Mission Trace",
-          "caption": "Live 360° LiDAR raycast localization against an occupancy costmap, smooth spline path tracking, and sequential agentic tool-call execution across 8 inspection waypoints."
+          "title": "Live 72-Beam LiDAR SLAM + A* Navigation + Agentic Dispatch",
+          "caption": "Recorded directly from the closed-loop simulation: 37.37 m autonomous 6-station plant loop with 0.0694 m coarse-to-fine SLAM RMSE, 85.4% mapped coverage, dynamic hazard avoidance, and zero collisions."
+        },
+        {
+          "file": "assets/demos/autonomous-inspection-rover-cv.gif",
+          "title": "Onboard CV Pressure Gauge Reader + LWIR Thermal Hotspot Detection",
+          "caption": "Pixel-level polar needle projection (6.83 bar detected vs 6.85 bar ground truth at ST-03) paired with BFS thermal blob clustering (78.7 °C critical bearing hotspot at ST-05) feeding structured JSON scene graphs to the mission agent."
         }
       ],
       "architecture": [
         {
-          "subsystem": "Mechanical & CAD",
-          "stack": "Parametric CAD · STEP / GLB · URDF",
-          "detail": "Beveled 6061-T6 aluminum top deck, articulated rocker-bogie suspension links, isolated sensor tower for unobstructed 360° LiDAR sweep, and exportable SolidWorks-compatible STEP/URDF geometry."
+          "subsystem": "Single-Source CAD & URDF",
+          "stack": "Python CAD · STEP AP214 · STL · GLB · ROS2 Xacro",
+          "detail": "One parameter file (cad/rover_params.json) exports SolidWorks/FreeCAD-compatible STEP, STL, WebGL GLB, exact mass/inertia BOM (11.65 kg), and synchronized ROS2 URDF/Xacro links and Gazebo plugins."
         },
         {
-          "subsystem": "Navigation & SLAM",
-          "stack": "ROS2 · Nav2 · TF2 · Costmap2D",
-          "detail": "Differential-drive kinematics with DWB local trajectory rollouts, inflation-layer safety margins, and loop-closed occupancy grid mapping."
+          "subsystem": "Kinematics, SLAM & Navigation",
+          "stack": "Python · 72-Beam LiDAR · Bayesian Grid · A* · Pure Pursuit",
+          "detail": "4WD differential kinematics paired with coarse-to-fine correlative scan-matching (0.10 m grid, 0.0694 m RMSE), inflation costmap planning, and curvature-regulated Pure-Pursuit tracking."
         },
         {
-          "subsystem": "Perception & Agentic Supervisor",
-          "stack": "Python · ONNX Vision · Tool-Calling Agent",
-          "detail": "Structured perception summaries feed a deterministic agentic supervisor that sequences inspection nodes, flags thermal/gauge anomalies, and triggers dynamic re-routing."
+          "subsystem": "CV Perception & Safety-Gated Agent",
+          "stack": "Polar Gauge CV · BFS Thermal · ReAct Agent · SafetyEnvelope",
+          "detail": "Extracts dial gauge readings and thermal hotspots into an auditable Semantic Scene Graph consumed by a tool-calling ReAct supervisor (deterministic CI or free local Ollama), with every tool and twist gated by SafetyEnvelope."
         }
       ],
       "highlights": [
-        "Unified single-source geometry: parametric assembly exports directly to STEP (SolidWorks), URDF (ROS2/Gazebo), and GLB (in-browser inspection).",
-        "Modular ROS2 node graph separating low-level wheel odometry, SLAM localization, costmap navigation, and high-level mission reasoning.",
-        "Deterministic safety envelope prevents agentic planner commands from violating velocity or obstacle-clearance constraints."
+        "100% reproducible & test-verified: 7/7 unit and end-to-end tests verify CAD/STEP/STL/GLB/URDF integrity, SLAM RMSE, CV accuracy, safety blocks, and full 6-station autonomous completion.",
+        "Autonomous anomaly triage: detected both planted facility faults (ST-03 overpressure at 6.83 bar and ST-05 critical 78.7 °C bearing hotspot) and logged structured maintenance incidents before docking.",
+        "Dockerized ROS2 Jazzy workspace (rover_description, rover_nav, rover_bringup) with Nav2 params, Gazebo Harmonic plant world, SafetyGuardNode, and AgentSupervisorNode."
       ]
     },
     {
