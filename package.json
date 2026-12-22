@@ -1,0 +1,13 @@
+{
+  "name": "mohsin-khan-autonomous-systems-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency static portfolio for Autonomous Systems (CAD, Python, ROS2, Computer Vision, Agentic AI) with unlisted technical showcase routes and built-in WebGL 3D CAD viewer (.glb / .stl).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "promote": "node scripts/promote.mjs",
+    "list": "node scripts/promote.mjs --list"
+  }
+}

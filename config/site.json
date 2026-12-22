@@ -1,0 +1,54 @@
+{
+  "name": "Mohsin Khan",
+  "role": "Autonomous Systems Engineer",
+  "headline": "Building autonomous machines from parametric CAD to agentic reasoning.",
+  "subheadline": "End-to-end robotics engineering spanning mechanical CAD, Python systems, ROS2 navigation stacks, real-time edge computer vision, and tool-using AI agents.",
+  "location": "Autonomous Systems · Robotics & AI",
+  "siteUrl": "https://mohsinkhan.github.io/portfolio",
+  "githubProfile": "https://github.com",
+  "email": "",
+  "linkedin": "",
+  "heroModel": {
+    "file": "assets/models/autonomous-inspection-rover.glb",
+    "format": "GLB",
+    "label": "4WD Inspection Rover",
+    "projectSlug": "autonomous-inspection-rover"
+  },
+  "disciplines": [
+    {
+      "id": "cad",
+      "index": "01",
+      "name": "CAD & Mechanical",
+      "tools": "SolidWorks · CadQuery · URDF / Xacro · STEP / STL / GLB",
+      "description": "Parametric assemblies, kinematic mounts, tolerance-aware enclosures, and robot description models ready for both fabrication and simulation."
+    },
+    {
+      "id": "python",
+      "index": "02",
+      "name": "Python & Control",
+      "tools": "Python 3 · NumPy · Inverse Kinematics · PID / MPC",
+      "description": "Deterministic control loops, kinematics solvers, hardware-in-the-loop tooling, and clean modular robotics software."
+    },
+    {
+      "id": "ros2",
+      "index": "03",
+      "name": "ROS2 & Simulation",
+      "tools": "ROS2 · Nav2 · Gazebo · SLAM · TF2 · Docker",
+      "description": "Composable ROS2 nodes, multi-robot navigation graphs, sensor fusion pipelines, and reproducible simulation testbeds."
+    },
+    {
+      "id": "vision",
+      "index": "04",
+      "name": "Computer Vision",
+      "tools": "OpenCV · PyTorch · ONNX Runtime · Depth & Tracking",
+      "description": "Low-latency edge perception, multi-object tracking, monocular/stereo depth estimation, and semantic scene graphs."
+    },
+    {
+      "id": "agentic",
+      "index": "05",
+      "name": "Agentic AI",
+      "tools": "Tool-Calling Agents · State Machines · Mission Planning · MCP",
+      "description": "Structured reasoning agents that interpret high-level goals, query perception state, recover from faults, and dispatch robotic actions."
+    }
+  ]
+}

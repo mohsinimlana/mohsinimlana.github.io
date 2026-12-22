@@ -1,0 +1,207 @@
+{
+  "_usage": "Set 'public: true' to display a project in the General Portfolio (/) and /projects/<slug>/. Set 'public: false' to serve it exclusively at an unlisted, noindex technical route /r/<slug>/ alongside the General Portfolio below. Promoting a hidden project to the General Portfolio is a single-line change: public: false -> public: true.",
+  "projects": [
+    {
+      "slug": "autonomous-inspection-rover",
+      "public": true,
+      "featured": true,
+      "categoryLabel": "Flagship End-to-End System",
+      "title": "Autonomous Industrial Inspection Rover",
+      "subtitle": "Full-stack 4WD mobile robot uniting parametric CAD, ROS2 Nav2 SLAM, stereo perception, and an agentic mission supervisor.",
+      "summary": "A complete autonomous ground vehicle designed from the ground up: a rocker-bogie aluminum chassis with integrated 360-degree LiDAR and stereo RGB-D payload, a Dockerized ROS2 Nav2 navigation and SLAM stack, real-time anomaly detection, and a tool-calling AI mission agent that plans inspection loops and logs structured fault reports.",
+      "disciplines": ["cad", "python", "ros2", "vision", "agentic"],
+      "stack": ["CadQuery / STEP", "URDF", "Python", "ROS2", "Nav2 + SLAM", "OpenCV", "Agentic AI"],
+      "repoUrl": "https://github.com/mohsinkhan/autonomous-inspection-rover",
+      "metrics": [
+        { "value": "5-Layer", "label": "CAD → Agent Stack" },
+        { "value": "20 Hz", "label": "2D/3D SLAM Loop" },
+        { "value": "4WD", "label": "Rocker Suspension" },
+        { "value": "0.011 m", "label": "ICP Pose RMSE" }
+      ],
+      "cadModel": {
+        "file": "assets/models/autonomous-inspection-rover.glb",
+        "format": "GLB",
+        "label": "Inspection Rover Parametric Assembly",
+        "caption": "Multi-material assembly with CNC aluminum deck, rocker-bogie suspension, 360° LiDAR mast, front stereo RGB-D bar, and rear finned edge-compute enclosure."
+      },
+      "demos": [
+        {
+          "file": "assets/demos/autonomous-inspection-rover.gif",
+          "title": "ROS2 Nav2 SLAM + Agentic Mission Trace",
+          "caption": "Live 360° LiDAR raycast localization against an occupancy costmap, smooth spline path tracking, and sequential agentic tool-call execution across 8 inspection waypoints."
+        }
+      ],
+      "architecture": [
+        {
+          "subsystem": "Mechanical & CAD",
+          "stack": "Parametric CAD · STEP / GLB · URDF",
+          "detail": "Beveled 6061-T6 aluminum top deck, articulated rocker-bogie suspension links, isolated sensor tower for unobstructed 360° LiDAR sweep, and exportable SolidWorks-compatible STEP/URDF geometry."
+        },
+        {
+          "subsystem": "Navigation & SLAM",
+          "stack": "ROS2 · Nav2 · TF2 · Costmap2D",
+          "detail": "Differential-drive kinematics with DWB local trajectory rollouts, inflation-layer safety margins, and loop-closed occupancy grid mapping."
+        },
+        {
+          "subsystem": "Perception & Agentic Supervisor",
+          "stack": "Python · ONNX Vision · Tool-Calling Agent",
+          "detail": "Structured perception summaries feed a deterministic agentic supervisor that sequences inspection nodes, flags thermal/gauge anomalies, and triggers dynamic re-routing."
+        }
+      ],
+      "highlights": [
+        "Unified single-source geometry: parametric assembly exports directly to STEP (SolidWorks), URDF (ROS2/Gazebo), and GLB (in-browser inspection).",
+        "Modular ROS2 node graph separating low-level wheel odometry, SLAM localization, costmap navigation, and high-level mission reasoning.",
+        "Deterministic safety envelope prevents agentic planner commands from violating velocity or obstacle-clearance constraints."
+      ]
+    },
+    {
+      "slug": "pan-tilt-lidar-gimbal",
+      "public": true,
+      "featured": false,
+      "categoryLabel": "CAD & Kinematics",
+      "title": "2-DOF Precision Pan-Tilt LiDAR Gimbal",
+      "subtitle": "CNC-ready dual-axis sensor turret with closed-form inverse kinematics and 250 Hz PID target tracking.",
+      "summary": "A compact two-axis pan-tilt mechanism engineered to actively point a 420 g LiDAR and RGB-D camera payload. Combines bolted slew-bearing base geometry, stiffened U-yoke uprights, and a Python inverse-kinematics + PID control pipeline validated across continuous 3D target trajectories.",
+      "disciplines": ["cad", "python"],
+      "stack": ["Parametric CAD", "STL / STEP", "Python", "Inverse Kinematics", "PID Control"],
+      "repoUrl": "https://github.com/mohsinkhan/pan-tilt-lidar-gimbal",
+      "metrics": [
+        { "value": "2-DOF", "label": "Yaw / Pitch Turret" },
+        { "value": "0.14°", "label": "RMS Tracking Error" },
+        { "value": "250 Hz", "label": "Closed-Loop PID" },
+        { "value": "420 g", "label": "Rated Payload" }
+      ],
+      "cadModel": {
+        "file": "assets/models/pan-tilt-lidar-gimbal.stl",
+        "format": "STL",
+        "label": "2-DOF Pan-Tilt Gimbal Mechanical Mesh",
+        "caption": "Binary STL export showcasing circular 6-bolt mounting flange, slew bearing collar, gusseted CNC U-yoke uprights, NEMA-17 stepper mounts, and dual-optic sensor cradle."
+      },
+      "demos": [
+        {
+          "file": "assets/demos/pan-tilt-lidar-gimbal.gif",
+          "title": "Inverse Kinematics & Joint Tracking Telemetry",
+          "caption": "Real-time azimuth/elevation projection tracking a moving 3D target alongside live pan/tilt angular waveforms and sub-degree settling accuracy."
+        }
+      ],
+      "architecture": [
+        {
+          "subsystem": "Structural CAD Design",
+          "stack": "Parametric Geometry · STL · DFM",
+          "detail": "Balanced center-of-gravity payload cradle aligned with the pitch axis to minimize holding torque on NEMA-17 actuators, reinforced by triangular base gussets."
+        },
+        {
+          "subsystem": "Kinematics & Control",
+          "stack": "Python · Analytical IK · Microstepping PID",
+          "detail": "Closed-form spherical coordinate inverse kinematics with velocity feedforward and anti-windup PID stabilization for smooth optical lock."
+        }
+      ],
+      "highlights": [
+        "Direct STL inspection in the browser verifies bolt-hole symmetry, yoke clearances, and pitch-axis alignment.",
+        "Sub-0.2° RMS angular error across dynamic multi-frequency target paths.",
+        "Drop-in ROS2 joint-state interface ready for integration on mobile ground platforms."
+      ]
+    },
+    {
+      "slug": "edge-vision-perception-pipeline",
+      "public": true,
+      "featured": false,
+      "categoryLabel": "Computer Vision & Agentic AI",
+      "title": "Edge Vision & Agentic Scene Graph Pipeline",
+      "subtitle": "Real-time INT8 object tracking, corridor free-space segmentation, and tool-using navigation policy at 70 FPS.",
+      "summary": "An onboard perception-to-action pipeline designed for constrained edge compute. Pairs quantized object detection and horizontal depth profiling with a structured semantic scene graph that enables an AI navigation agent to reason over obstacles, aisle widths, and lateral clearance margins in real time.",
+      "disciplines": ["python", "vision", "agentic"],
+      "stack": ["Python", "OpenCV", "ONNX Runtime", "INT8 Quantization", "Depth Estimation", "Agentic AI"],
+      "repoUrl": "https://github.com/mohsinkhan/edge-vision-perception-pipeline",
+      "metrics": [
+        { "value": "14.2 ms", "label": "End-to-End Latency" },
+        { "value": "70 FPS", "label": "INT8 Edge Throughput" },
+        { "value": "0.45 m", "label": "Min Clearance Guard" },
+        { "value": "JSON", "label": "Live Scene Graph" }
+      ],
+      "cadModel": null,
+      "demos": [
+        {
+          "file": "assets/demos/edge-vision-perception-pipeline.gif",
+          "title": "Corridor Detection, Depth Profile & Agentic Policy",
+          "caption": "Live tracked bounding boxes with range estimates, floor free-space polygon, horizontal depth heatmap strip, and structured agentic navigation decisions."
+        }
+      ],
+      "architecture": [
+        {
+          "subsystem": "Edge Detection & Tracking",
+          "stack": "ONNX Runtime · YOLOv8n-INT8 · ByteTrack",
+          "detail": "Quantized detector paired with multi-object ID association to eliminate frame-to-frame jitter and estimate per-object metric range."
+        },
+        {
+          "subsystem": "Free-Space & Depth Fusion",
+          "stack": "OpenCV · Monocular Depth · Corridor Geometry",
+          "detail": "Projects horizontal depth profiles into drivable aisle bounds, producing a compact spatial representation suitable for fast downstream control."
+        },
+        {
+          "subsystem": "Agentic Policy Layer",
+          "stack": "Python · Structured Tool Calls · Safety Verifier",
+          "detail": "Consumes real-time scene graph snapshots to issue verifiable lateral-bias and speed policies with explicit safety-margin checks."
+        }
+      ],
+      "highlights": [
+        "Maintains ~14 ms per-frame latency using INT8 ONNX Runtime without cloud round-trips.",
+        "Translates raw camera pixels into a concise, auditable JSON scene graph for downstream agentic planning.",
+        "Every high-level policy action passes through a deterministic geometric clearance guard before actuation."
+      ]
+    },
+    {
+      "slug": "multi-robot-warehouse-nav2-7x4k",
+      "public": false,
+      "featured": true,
+      "categoryLabel": "Fleet Autonomy & Mechanical Design",
+      "title": "Multi-AMR Warehouse Navigation & Pallet Lift Platform",
+      "subtitle": "Conflict-free multi-robot corridor scheduling paired with a low-profile scissor-lift AMR mechanical assembly.",
+      "summary": "An integrated intralogistics autonomy showcase combining a parametric low-profile pallet AMR design (dual diagonal 270° safety LiDARs + motorized scissor-lift deck) with a ROS2 multi-agent path finding (MAPF-CBS) fleet coordinator that eliminates aisle deadlocks and maintains deterministic inter-robot separation.",
+      "disciplines": ["cad", "python", "ros2", "agentic"],
+      "stack": ["Parametric CAD", "GLB / URDF", "Python", "ROS2 Nav2", "MAPF-CBS", "Fleet Dispatch"],
+      "repoUrl": "https://github.com/mohsinkhan/multi-robot-warehouse-nav2",
+      "metrics": [
+        { "value": "4 AMRs", "label": "Simultaneous Fleet" },
+        { "value": "0", "label": "Aisle Deadlocks" },
+        { "value": "1.48 m", "label": "Min Fleet Separation" },
+        { "value": "84 / hr", "label": "Simulated Pallets" }
+      ],
+      "cadModel": {
+        "file": "assets/models/warehouse-pallet-amr.glb",
+        "format": "GLB",
+        "label": "Low-Profile Pallet Lift AMR Assembly",
+        "caption": "Parametric industrial AMR chassis featuring recessed diagonal 270° safety LiDAR bays, perimeter status bumper, scissor-lift linkage, and four tapered pallet registration cones."
+      },
+      "demos": [
+        {
+          "file": "assets/demos/multi-robot-warehouse-nav2.gif",
+          "title": "4-AMR Conflict-Based Search Fleet Coordinator",
+          "caption": "Real-time warehouse floor dispatch showing lookahead corridor reservations, intersection conflict avoidance, and continuous fleet throughput telemetry."
+        }
+      ],
+      "architecture": [
+        {
+          "subsystem": "Industrial AMR CAD",
+          "stack": "Parametric CAD · GLB / STEP · Safety Envelope",
+          "detail": "Dual diagonal LiDAR placement guarantees full 360° planar coverage around the 840×600 mm footprint while protecting optics inside recessed steel corners."
+        },
+        {
+          "subsystem": "Multi-Agent Path Finding",
+          "stack": "Python · MAPF-CBS · Time-Space Reservations",
+          "detail": "Centralized Conflict-Based Search computes collision-free time-parameterized corridors across shared intersections and narrow picking aisles."
+        },
+        {
+          "subsystem": "ROS2 Fleet Bridge & Recovery",
+          "stack": "ROS2 · Nav2 Actions · Agentic Exception Handler",
+          "detail": "Dispatches waypoint goals per robot namespace, monitors corridor adherence, and re-allocates pallet tasks dynamically on simulated bay congestion."
+        }
+      ],
+      "highlights": [
+        "Recessed diagonal safety LiDAR geometry achieves zero blind-spot planar sensing within a compact industrial footprint.",
+        "Time-space corridor reservation eliminates head-on aisle deadlocks across four simultaneously active AMRs.",
+        "Clean modular config: flipping public: true in config/projects.json promotes this system directly into the General Portfolio."
+      ]
+    }
+  ]
+}
