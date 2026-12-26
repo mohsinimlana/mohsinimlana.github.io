@@ -1,5 +1,5 @@
 {
-  "_usage": "Set 'public: true' to display a project in the General Portfolio (/) and /projects/<slug>/. Set 'public: false' to serve it exclusively at an unlisted, noindex technical route /r/<slug>/ alongside the General Portfolio below. Promoting a hidden project to the General Portfolio is a single-line change: public: false -> public: true.",
+  "_usage": "Set 'public: true' to display a project in the General Portfolio (/) and /projects/<slug>/. Set 'public: false' to generate two unlisted noindex technical routes: /r/<slug>/ (project + general portfolio below) and /r/s/<slug>/ (project only). Promoting a hidden project to the General Portfolio is a single-line change: public: false -> public: true.",
   "projects": [
     {
       "slug": "autonomous-inspection-rover",
@@ -205,7 +205,7 @@
       "highlights": [
         "Recessed diagonal safety LiDAR geometry achieves zero blind-spot planar sensing within a compact industrial footprint.",
         "Time-space corridor reservation eliminates head-on aisle deadlocks across four simultaneously active AMRs.",
-        "Clean modular config: flipping public: true in config/projects.json promotes this system directly into the General Portfolio."
+        "Modular ROS2 Nav2 action-client bridge scales cleanly across multi-robot namespaces with fault-tolerant task reallocation."
       ]
     }
   ]

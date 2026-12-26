@@ -4,7 +4,9 @@ Static engineering portfolio hosted on **GitHub Pages** with zero external runti
 
 ## Features
 - **Public General Portfolio (`/`)**: Displays all projects configured with `"public": true` in `config/projects.json`, along with dedicated system pages at `/projects/<slug>/`.
-- **Unlisted Technical Showcases (`/r/<technical-slug>/`)**: Any project configured with `"public": false` is excluded from the homepage navigation and `sitemap.xml`, blocked via wildcard `Disallow: /r/` in `robots.txt` and `<meta name="robots" content="noindex, nofollow">`, and rendered at `/r/<technical-slug>/` with the spotlight project at the top and all general portfolio projects directly below.
+- **Unlisted Technical Showcases (`/r/<technical-slug>/` & `/r/s/<technical-slug>/`)**: Any project configured with `"public": false` is excluded from the homepage navigation and `sitemap.xml`, blocked via wildcard `Disallow: /r/` in `robots.txt` and `<meta name="robots" content="noindex, nofollow">`, and generated in two unlisted views:
+  - `/r/<technical-slug>/` — Spotlight project at the top followed by all General Portfolio systems below.
+  - `/r/s/<technical-slug>/` — Standalone view showing only that single project.
 - **One-Line Promotion**: Moving an unlisted technical showcase project into the general portfolio is a single-line change in `config/projects.json` (`"public": false` → `"public": true`), or run `npm run promote <slug>`.
 - **Built-In Interactive 3D CAD Viewer (`.glb` & `.stl`)**: Native WebGL studio viewer supporting orbit, zoom, pan, Solid/Wireframe/X-Ray shading modes, Iso/Front/Side/Top views, bounding-box telemetry, and direct CAD file downloads alongside animated simulation demo GIFs.
 - **Technical Naming Only**: All routes, repositories, and copy use purely technical project identifiers.

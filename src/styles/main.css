@@ -1127,7 +1127,8 @@ a {
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 14px 20px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--ink-secondary);
@@ -1171,8 +1172,14 @@ a {
   .brand-meta {
     display: none;
   }
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 10px 18px;
+  }
   .site-nav {
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 12px 16px;
   }
   .hero {
     padding: 40px 0 40px 0;

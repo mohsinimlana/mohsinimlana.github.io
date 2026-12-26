@@ -22,9 +22,12 @@ const arg = process.argv[2];
 if (!arg || arg === "--list") {
   console.log("Configured Portfolio Systems:\n");
   for (const p of config.projects) {
-    const route = p.public ? `/projects/${p.slug}/` : `/r/${p.slug}/`;
-    const status = p.public ? "PUBLIC (General) " : "HIDDEN (Unlisted)";
-    console.log(`  [${status}]  ${p.slug.padEnd(36)}  ->  ${route}`);
+    if (p.public) {
+      console.log(`  [PUBLIC (General) ]  ${p.slug.padEnd(36)}  ->  /projects/${p.slug}/`);
+    } else {
+      console.log(`  [HIDDEN (Combined)]  ${p.slug.padEnd(36)}  ->  /r/${p.slug}/`);
+      console.log(`  [HIDDEN (Only)    ]  ${p.slug.padEnd(36)}  ->  /r/s/${p.slug}/`);
+    }
   }
   process.exit(0);
 }
